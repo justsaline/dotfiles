@@ -1,0 +1,225 @@
+/* ~/.config/waybar/style.css */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border: none;
+    border-radius: 0;
+
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* =========================
+   FLOATING MODULE GROUPS
+========================= */
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(18,18,26,0.72);
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    padding: 6px 10px;
+}
+
+/* =========================
+   WORKSPACES
+========================= */
+
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: rgba(180,190,210,0.45);
+
+    background: transparent;
+
+    margin: 0 3px;
+
+    padding: 0 8px;
+
+    min-width: 28px;
+    min-height: 28px;
+
+    border-radius: 12px;
+
+    transition:
+        all 0.25s ease,
+        background 0.3s ease,
+        color 0.2s ease;
+}
+
+#workspaces button:hover {
+    background: rgba(255,255,255,0.06);
+
+    color: rgba(255,255,255,0.85);
+}
+
+#workspaces button.active {
+    background: linear-gradient(
+        135deg,
+        rgba(82,30,146,1),
+        rgba(114,49,183,1)
+    );
+
+    color: white;
+
+    padding: 0 16px;
+
+    box-shadow:
+        0 0 12px rgba(120,160,255,0.35);
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+#custom-search {
+    background: rgba(255,255,255,0.05);
+
+    color: rgba(220,225,235,0.72);
+
+    min-width: 420px;
+
+    padding: 0 22px;
+
+    min-height: 32px;
+
+    border-radius: 14px;
+
+    transition: all 0.25s ease;
+}
+
+#custom-search:hover {
+    background: rgba(255,255,255,0.08);
+
+    color: rgba(255,255,255,0.95);
+}
+
+/* =========================
+   MEDIA
+========================= */
+
+#custom-media {
+    background: rgba(255,255,255,0.05);
+
+    border-radius: 14px;
+
+    padding: 0 16px;
+
+    margin-left: 10px;
+
+    color: rgba(240,240,255,0.92);
+
+    min-height: 30px;
+
+    transition: all 0.2s ease;
+}
+
+#custom-media:hover {
+    background: rgba(255,255,255,0.10);
+}
+
+#custom-media.Playing {
+    color: #a6c8ff;
+}
+
+#custom-media.Paused {
+    color: rgba(200,200,200,0.55);
+}
+
+/* =========================
+   RIGHT MODULES
+========================= */
+
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#clock,
+#tray {
+    color: rgba(235,240,255,0.92);
+
+    padding: 0 10px;
+
+    margin: 0 2px;
+
+    min-height: 30px;
+
+    border-radius: 12px;
+
+    transition: all 0.2s ease;
+}
+
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+/* =========================
+   STATES
+========================= */
+
+#network.disconnected {
+    color: #ff7b7b;
+}
+
+#pulseaudio.muted {
+    color: rgba(180,180,180,0.45);
+}
+
+#battery.warning {
+    color: #ffcc66;
+}
+
+#battery.critical {
+    color: #ff6b6b;
+}
+
+/* =========================
+   CLOCK
+========================= */
+
+#clock {
+    font-weight: 700;
+
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+/* =========================
+   TOOLTIPS
+========================= */
+
+tooltip {
+    background: rgba(20,20,28,0.95);
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+tooltip label {
+    color: white;
+
+    padding: 4px;
+}

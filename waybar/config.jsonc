@@ -1,0 +1,210 @@
+// ~/.config/waybar/config.jsonc
+
+{
+    "layer": "top",
+    "position": "top",
+
+    "height": 42,
+
+    "margin-top": 10,
+    "margin-left": 18,
+    "margin-right": 18,
+
+    "spacing": 10,
+
+    "exclusive": true,
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "custom/media"
+    ],
+
+    "modules-center": [
+        "custom/search"
+    ],
+
+    "modules-right": [
+        "bluetooth",
+        "network",
+        "pulseaudio",
+        "battery",
+        "clock",
+        "tray"
+    ],
+
+    /* =========================
+       WORKSPACES
+    ========================== */
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+
+        "format": "{icon}",
+
+        "on-click": "activate",
+
+        "sort-by-number": true,
+
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+
+            "active": "󰮯",
+            "default": "󰊠"
+        },
+
+        "persistent-workspaces": {
+            "*": 5
+        }
+    },
+
+    /* =========================
+       SEARCH
+    ========================== */
+
+    "custom/search": {
+        "format": "󰍉  Search apps, files, commands...",
+        "tooltip": false,
+
+        "on-click": "walker"
+    },
+
+    /* =========================
+       MEDIA
+    ========================== */
+
+    "custom/media": {
+        "format": "{}",
+        "return-type": "json",
+
+        "max-length": 40,
+        "escape": true,
+
+        "exec": "playerctl -a metadata --format '{\"text\":\"󰎈 {{artist}} - {{title}}\",\"alt\":\"{{status}}\"}' -F 2>/dev/null",
+
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous",
+
+        "tooltip": false
+    },
+
+    /* =========================
+       BLUETOOTH
+    ========================== */
+
+    "bluetooth": {
+        "format": "󰂯",
+
+        "format-disabled": "󰂲",
+
+        "format-connected": "󰂱",
+
+        "tooltip-format": "{device_alias}",
+
+        "tooltip-format-connected": "{device_enumerate}",
+
+        "on-click": "blueman-manager"
+    },
+
+    /* =========================
+       NETWORK
+    ========================== */
+
+    "network": {
+        "format-wifi": "󰤨",
+
+        "format-ethernet": "󰈀",
+
+        "format-disconnected": "󰤭",
+
+        "tooltip-format": "{essid} ({signalStrength}%)",
+
+        "tooltip-format-disconnected": "Disconnected",
+
+        "on-click": "nm-connection-editor"
+    },
+
+    /* =========================
+       AUDIO
+    ========================== */
+
+    "pulseaudio": {
+        "format": "{icon}",
+
+        "format-muted": "󰝟",
+
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+
+        "tooltip-format": "{volume}%",
+
+        "on-click": "pavucontrol",
+
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+
+    /* =========================
+       BATTERY
+    ========================== */
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+
+        "format": "{icon}",
+
+        "format-charging": "󰂄",
+
+        "format-icons": [
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ],
+
+        "tooltip-format": "{capacity}%"
+    },
+
+    /* =========================
+       CLOCK
+    ========================== */
+
+    "clock": {
+        "interval": 1,
+
+        "format": "󰥔  {:%I:%M %p}",
+
+        "format-alt": "󰃭  {:%A, %d %B}",
+
+        "tooltip": false
+    },
+
+    /* =========================
+       TRAY
+    ========================== */
+
+    "tray": {
+        "spacing": 10,
+        "icon-size": 14
+    }
+}
